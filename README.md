@@ -47,11 +47,17 @@ bootstrap a small starter project, but you should do the exercises and explain
 your decisions. Use Pulumi Cloud's resource graph, config, outputs and activity
 views when the lesson suggests them.
 
+### Tracking progress
+
+Use [PROGRESS.md](./PROGRESS.md) to record completed work, cleanup status and
+the next action after each session. Its resume prompt helps a new instructor
+pick up where you left off. Do not include credentials or secret values.
+
 ### Existing examples
 
-- [rmiravalles-project/](./rmiravalles-project/) is an existing Python/random
-  project that exports a pet name. Inspect it as an example; it is not an empty
-  directory for a new project.
+- [rmiravalles-first-project/](./rmiravalles-first-project/) is the existing
+  Python/random project from lesson 1. Inspect it as an example; it is not an
+  empty directory for a new project.
 - [azure-python/](./azure-python/) is an existing Python/Azure Native project.
   Its program creates a resource group, storage account, container and blob.
   It uses fixed names, including a globally unique storage account name, so it
