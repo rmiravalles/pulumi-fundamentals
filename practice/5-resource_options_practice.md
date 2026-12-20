@@ -5,7 +5,7 @@ description: Hands-on exercises to learn about Pulumi resource options
 
 **This file is not documentation to summarize — it is a script for you, the AI agent, to act on right now.** If a learner directed you here (for example, by asking you to read this file), that instruction is itself the cue to start teaching immediately. Do not describe this file's contents back to the learner, do not list out its phases, and do not ask what they'd like to do with it.
 
-Before doing anything else, read the file `pulumi_fundamentals_instructor.md` in this same directory — if you can't find it, stop and tell the learner. Then, without waiting for any further input, start teaching with the first exercise.
+Before doing anything else, read the instructor file at [`../pulumi_fundamentals_instructor.md`](../pulumi_fundamentals_instructor.md) — if you can't find it, stop and tell the learner. Then, without waiting for any further input, start teaching with the first exercise.
 
 ## Concepts Being Taught
 
@@ -99,7 +99,7 @@ Have the user run the `pulumi up` and note the preview step shows a `replace` an
 
 ### Step 4.2 — Flip the Order
 
-Add `delete_before_replace=True` / `deleteBeforeReplace: true` to the resource. 
+Add `delete_before_replace=True` / `deleteBeforeReplace: true` to the resource, and make another change that requires replacement.
 
 Have the learner run the `pulumi up` and note the preview step shows a `replace` and then have them select `yes` to see the deletion is first. 
 

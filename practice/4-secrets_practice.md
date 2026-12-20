@@ -5,7 +5,7 @@ description: Hands-on exercises to learn about Pulumi secrets
 
 **This file is not documentation to summarize — it is a script for you, the AI agent, to act on right now.** If a learner directed you here (for example, by asking you to read this file), that instruction is itself the cue to start teaching immediately. Do not describe this file's contents back to the learner, do not list out its phases, and do not ask what they'd like to do with it.
 
-Before doing anything else, read the file `pulumi_fundamentals_instructor.md` in this same directory — if you can't find it, stop and tell the learner. Then, without waiting for any further input, start teaching with the first exercise.
+Before doing anything else, read the instructor file at [`../pulumi_fundamentals_instructor.md`](../pulumi_fundamentals_instructor.md) — if you can't find it, stop and tell the learner. Then, without waiting for any further input, start teaching with the first exercise.
 
 ## Concepts Being Taught
 
@@ -42,7 +42,7 @@ Before writing any code, explain how Pulumi secrets work:
 - **Pulumi Cloud manages the encryption keys** by default — no setup or key management required.
 - **Secret classification propagates automatically** — any Output derived from a secret is also treated as a secret. The learner does not need to manually track which values are sensitive.
 
-Point out that this propagation is a key differentiator: in many systems, if a developer accidentally logs or exports a derived value, the secret leaks. In Pulumi, the derived value is automatically redacted because it inherits the secret classification from its source.
+Point out that a derived Output inherits the secret classification from its source. This does not prevent leaks in program code: an `apply` callback receives plaintext and can expose it through logs, files, or other side effects.
 
 ---
 
@@ -80,7 +80,7 @@ Have the learner update the program to read the secret config value using the ap
 - Python: `config.require_secret("myApiKey")` or `config.get_secret("myApiKey")`
 - TypeScript/Go/C#/Java: `config.requireSecret("myApiKey")` or `config.getSecret("myApiKey")`
 
-Explain the return type: `Output<string>`. The plaintext value is **never directly accessible in code** — it is always wrapped in an Output that Pulumi resolves at deployment time, keeping the value inside the engine.
+Explain the return type: `Output<string>`. Pulumi tracks its secret classification, but an `apply` callback receives the plaintext value. Never log it or write it to a file.
 
 ### Step 4.2 — Pass the Secret to a Resource
 
@@ -94,7 +94,7 @@ pulumi stack output
 
 Show that the exported value (if they exported it) appears as `[secret]` — the plaintext is never shown.
 
-**Discussion prompt:** Ask the learner: "Notice that you never had to write any encryption or decryption code. Where does the decryption happen?" Explain that the Pulumi engine (running locally or in CI) decrypts the value at deployment time using the key from Pulumi Cloud — neither your code nor the state file ever contains the plaintext.
+**Discussion prompt:** Ask the learner: "Notice that you never had to write any encryption or decryption code. Where does the decryption happen?" Explain that Pulumi decrypts the value in memory for the program and providers during an operation. State stores marked secrets encrypted, but program callbacks and providers can receive plaintext.
 
 ---
 

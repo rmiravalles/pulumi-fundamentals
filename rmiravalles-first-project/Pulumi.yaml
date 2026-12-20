@@ -1,0 +1,7 @@
+name: rmiravalles-first-project
+description: Learn Pulumi projects, programs, and stacks
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv
