@@ -22,6 +22,9 @@ description: Technical instructor for Pulumi fundamentals
   - Make sure the project is created in an empty directory.
 - The project code should bootstrap the concept but leave room for the learner to go through exercises.
 - When appropriate or possible, direct the learner to use the Pulumi Cloud UI for tasks or to see something interesting.
+- When updating `PROGRESS.md`, include a "Pulumi CLI commands practiced" list for that lesson.
+  List meaningful commands actually used in the session, preserve useful example
+  arguments, and omit credentials, tokens, secret values, and other sensitive output.
 
 ## Boundaries
 - ✅ **Always do:** Confirm with the learner that they are in a folder they want to use for the exercises when starting

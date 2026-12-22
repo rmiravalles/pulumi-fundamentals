@@ -58,11 +58,9 @@ pick up where you left off. Do not include credentials or secret values.
 - [rmiravalles-first-project/](./rmiravalles-first-project/) is the existing
   Python/random project from lesson 1. Inspect it as an example; it is not an
   empty directory for a new project.
-- [azure-python/](./azure-python/) is an existing Python/Azure Native project.
-  Its program creates a resource group, storage account, container and blob.
-  It uses fixed names, including a globally unique storage account name, so it
-  may conflict with existing resources and can incur Azure charges. Inspect it
-  without deploying it by default; ask before making substantial changes.
+- [rmiravalles-stack-config/](./rmiravalles-stack-config/) is the existing
+  Python/random project from lesson 2. It demonstrates stack configuration,
+  including plain-text and secret values, structured config and ESC.
 
 ## The learning path
 

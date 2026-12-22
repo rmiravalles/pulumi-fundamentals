@@ -1,0 +1,11 @@
+name: rmiravalles-stack-config
+description: Pulumi stack configuration fundamentals
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: random-python
